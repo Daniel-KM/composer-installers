@@ -174,6 +174,8 @@ class InstallerTest extends TestCase
             array('moodle-mod', true),
             array('october-module', true),
             array('october-plugin', true),
+            array('omeka-s-module', true),
+            array('omeka-s-theme', true),
             array('quicksilver-script', true),
             array('quicksilver-module', true),
             array('piwik-plugin', true),
@@ -506,6 +508,30 @@ class InstallerTest extends TestCase
         ));
         $result = $installer->getInstallPath($package);
         $this->assertEquals(getcwd() . '/Plugin/FTP/', $result);
+    }
+
+    public function testOmekaSModuleInstallerName(): void
+    {
+        $installer = new Installer($this->io, $this->composer);
+        $package = new Package('daniel-km/omeka-s-module-common', '1.0.0', '1.0.0');
+        $package->setType('omeka-s-module');
+        $package->setExtra(array(
+            'installer-name' => 'Common',
+        ));
+        $result = $installer->getInstallPath($package);
+        $this->assertEquals(getcwd() . '/addons/modules/Common/', $result);
+    }
+
+    public function testOmekaSThemeInstallerName(): void
+    {
+        $installer = new Installer($this->io, $this->composer);
+        $package = new Package('omeka-s-themes/repository', '1.0.0', '1.0.0');
+        $package->setType('omeka-s-theme');
+        $package->setExtra(array(
+            'installer-name' => 'repository',
+        ));
+        $result = $installer->getInstallPath($package);
+        $this->assertEquals(getcwd() . '/addons/themes/repository/', $result);
     }
 
     public function testCustomTypePath(): void

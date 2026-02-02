@@ -91,6 +91,7 @@ all vendor code in the vendor directory, and not requiring custom installer code
 | MediaWiki    | `mediawiki-extension`
 | Miaoxing     | `miaoxing-plugin`
 | October      | **`october-module`<br>`october-plugin`<br>`october-theme`**
+| Omeka S      | **`omeka-s-module`<br>`omeka-s-theme`**
 | OntoWiki     | `ontowiki-extension`<br>`ontowiki-theme`<br>`ontowiki-translation`
 | OXID         | `oxid-module`<br>`oxid-theme`<br>`oxid-out`
 | Osclass      | `osclass-plugin`<br>`osclass-theme`<br>`osclass-language`
